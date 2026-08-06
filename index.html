@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ron ❤ Pearl</title>
+
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page-transition-overlay"></div>
+
+<div class="background"></div>
+
+<div class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+</div>
+
+<div class="mobile-menu" id="mobileMenu">
+    <ul class="mobile-nav-links">
+        <li><a href="index.html" class="home-link">Home</a></li>
+        <li><a href="../Prewedding/prewedhtml.html">Pre-Wedding</a></li>
+        <li><a href="../Schedule/schedhtml.html" class="schedule-link">Schedule</a></li>
+        <li><a href="../Location/lochtml.html" class="loc-link">Location</a></li>
+        <li><a href="../Preparation/prephtml.html" class="prep-link">Preparations</a></li>
+        <li><a href="../FAQ/faqhtml.html" class="faq-link">FAQs</a></li>
+    </ul>
+    <a href="../RSVP/rsvp.html" class="btn mobile-btn">Celebrate With Us!</a>
+</div>
+
+<nav class="navbar">
+    <div class="nav-wrapper">
+        <div class="nav-right-group">
+            <ul class="nav-links">
+                <li><a href="index.html" class="home-link">Home</a></li>
+                <li><a href="../Prewedding/prewedhtml.html">Pre-Wedding</a></li>
+                <li><a href="../Schedule/schedhtml.html" class="schedule-link">Schedule</a></li>
+                <li><a href="../Location/lochtml.html" class="loc-link">Location</a></li>
+                <li><a href="../Preparation/prephtml.html" class="prep-link">Preparations</a></li>
+                <li><a href="../FAQ/faqhtml.html" class="faq-link">FAQs</a></li>
+            </ul>
+            <a href="../RSVP/rsvp.html" class="btn">Celebrate With Us!</a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="video-container">
+        <video id="bgVideo" autoplay muted loop playsinline preload="auto">
+            <source src="Underwater.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="hero-names">
+        Ronmar & Pearl
+    </div>
+
+    <a href="../Prewedding/prewedhtml.html" class="discover-btn">
+        Discover Our Moments
+    </a>
+</div>
+
+<footer class="footer">
+    <p class="footer-text">
+        <span>© 2026 Foreverronandpearl. All rights reserved.</span>
+    </p>
+</footer>
+
+<script src="js.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const smoothLinks = document.querySelectorAll(`
+        .nav-links a,
+        .mobile-nav-links a,
+        .discover-btn,
+        .btn,
+        .mobile-btn
+    `);
+    const transitionOverlay = document.querySelector('.page-transition-overlay');
+
+    // ✅ On page load: keep overlay visible if arriving via transition
+    if (sessionStorage.getItem('pageTransitionActive') === 'true') {
+        transitionOverlay.classList.add('active');
+    }
+
+    smoothLinks.forEach(link => {
+        link.addEventListener('click', e => {
+            const target = link.getAttribute('href');
+
+            if (!target || target.startsWith('#') || target.startsWith('http') || target.startsWith('//')) {
+                return;
+            }
+
+            e.preventDefault();
+            // ✅ Mark transition as active BEFORE navigating
+            sessionStorage.setItem('pageTransitionActive', 'true');
+            transitionOverlay.classList.add('active');
+            setTimeout(() => window.location.href = target, 300);
+        });
+    });
+});
+</script>
+
+</body>
+</html>
